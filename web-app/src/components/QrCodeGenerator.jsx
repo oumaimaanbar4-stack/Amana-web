@@ -1,27 +1,29 @@
-import { Box, Paper, Typography } from '@mui/material';
+import "./proofs/agency-proof-qr.css";
 
-export default function QrCodeGenerator({ colis_id, code_envoi }) {
-  if (!colis_id) return null;
+export default function QrCodeGenerator({ colis_id, code_envoi, compact = false }) {
+  if (!colis_id && !code_envoi) return null;
 
-  const verifyUrl = `${window.location.origin}/colis/${colis_id}`;
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
-    verifyUrl
-  )}`;
+  const shipmentCode = String(code_envoi || colis_id).trim();
+
+  
+  const qrPayload = colis_id
+    ? `${window.location.origin}/colis/${encodeURIComponent(colis_id)}`
+    : shipmentCode;
+
+  const qrImageUrl =
+    `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(qrPayload)}`;
 
   return (
-    <Paper variant="outlined" sx={{ p: 2, mt: 2, display: 'inline-block' }}>
-      <Typography variant="subtitle2" gutterBottom>
-        QR Code ({code_envoi || `colis_id: ${colis_id}`})
-      </Typography>
-      <Box
-        component="img"
+    <div className={compact ? "parcel-qr parcel-qr-compact" : "parcel-qr"}>
+      <img
+        className="parcel-qr-image"
         src={qrImageUrl}
-        alt={`QR code for parcel ${code_envoi || colis_id}`}
-        sx={{ width: 160, height: 160, display: 'block' }}
+        alt={`QR code de vérification pour ${shipmentCode}`}
+        loading="eager"
       />
-      <Typography variant="caption" sx={{ mt: 1, display: 'block' }}>
-        {verifyUrl}
-      </Typography>
-    </Paper>
+      {!compact && (
+        <div className="parcel-qr-code-label">{shipmentCode}</div>
+      )}
+    </div>
   );
 }

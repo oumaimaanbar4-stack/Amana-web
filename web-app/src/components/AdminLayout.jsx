@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Box,
   Drawer,
@@ -14,9 +14,8 @@ import {
   useTheme,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import BarChart from "@mui/icons-material/BarChart";
 import LocalShipping from "@mui/icons-material/LocalShipping";
-import Inventory2 from "@mui/icons-material/Inventory2";
+import AddBox from "@mui/icons-material/AddBox";
 import EditNote from "@mui/icons-material/EditNote";
 import Groups from "@mui/icons-material/Groups";
 import AdminPanelSettings from "@mui/icons-material/AdminPanelSettings";
@@ -26,18 +25,18 @@ const drawerWidth = 250;
 const collapsedDrawerWidth = 76;
 
 const sidebarItems = [
-  
   { key: "envois", label: "liste Colis", to: "/orders", icon: <LocalShipping /> },
-  { key: "preuves", label: "Preuves et Modifications", to: "/orders/1", icon: <EditNote /> },
-  { key: "facteurs", label: "Facteurs", to: "/orders", icon: <Groups /> },
+  { key: "ajouter-colis", label: "Ajouter un Colis", to: "/orders/new", icon: <AddBox /> },
+  { key: "preuves", label: "Preuves et Modifications", to: "/preuves", icon: <EditNote /> },
+  { key: "facteurs", label: "Facteurs", to: "/facteurs", icon: <Groups /> },
   { key: "login", label: "Connexion Agent", to: "/login", icon: <AdminPanelSettings /> },
 ];
 
 export default function AdminLayout({ children, user, onLogout }) {
   const [desktopOpen, setDesktopOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [selectedKey, setSelectedKey] = useState("envois");
   const navigate = useNavigate();
+  const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
@@ -48,6 +47,16 @@ export default function AdminLayout({ children, user, onLogout }) {
       ? drawerWidth
       : collapsedDrawerWidth;
 
+  const selectedKey = location.pathname.startsWith("/orders/new")
+    ? "ajouter-colis"
+    : location.pathname.startsWith("/preuves")
+      ? "preuves"
+      : location.pathname.startsWith("/facteurs")
+        ? "facteurs"
+        : location.pathname.startsWith("/login")
+          ? "login"
+          : "envois";
+
   const handleToggleSidebar = () => {
     if (isMobile) {
       setMobileOpen((prev) => !prev);
@@ -57,7 +66,6 @@ export default function AdminLayout({ children, user, onLogout }) {
   };
 
   const handleSelectItem = (item) => {
-    setSelectedKey(item.key);
     navigate(item.to);
     if (isMobile) {
       setMobileOpen(false);
@@ -75,7 +83,6 @@ export default function AdminLayout({ children, user, onLogout }) {
         overflowX: "hidden",
       }}
     >
-      {/* Header: Menu Icon + Title (never cut off when collapsed) */}
       <Box
         sx={{
           px: isSidebarExpanded ? 2 : 0.5,

@@ -1,0 +1,38 @@
+.parcel-qr {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #d7e0e9;
+  border-radius: 6px;
+}
+
+.parcel-qr-image {
+  display: block;
+  width: 142px;
+  height: 142px;
+  object-fit: contain;
+}
+
+.parcel-qr-code-label {
+  max-width: 150px;
+  color: #243b53;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.parcel-qr-compact {
+  gap: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+}
+
+.parcel-qr-compact .parcel-qr-image {
+  width: 88px;
+  height: 88px;
+}

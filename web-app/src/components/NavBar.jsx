@@ -23,7 +23,7 @@ const NavBar = ({ user, drawerWidth = 240, onToggleDrawer, onLogout }) => {
   const [avatarAnchor, setAvatarAnchor] = useState(null);
   const openAvatar = Boolean(avatarAnchor);
 
-  const displayName = user?.nom || user?.name || "Oumaima";
+  const displayName = user?.nom || user?.name || "Admin";
   const displayRole = user?.role || (user?.agent_id ? "agent" : "admin");
 
   const handleAvatarOpen = (event) => {
@@ -58,7 +58,6 @@ const NavBar = ({ user, drawerWidth = 240, onToggleDrawer, onLogout }) => {
       }}
     >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between", py: 1 }}>
-        {/* Left: Mobile Drawer Button + User Info */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <IconButton
             color="inherit"
@@ -81,8 +80,7 @@ const NavBar = ({ user, drawerWidth = 240, onToggleDrawer, onLogout }) => {
             </Typography>
           </Box>
         </Box>
-
-        {/* Center Logo */}
+ 
         <Box
           onClick={() => navigate("/orders")}
           sx={{
@@ -94,13 +92,12 @@ const NavBar = ({ user, drawerWidth = 240, onToggleDrawer, onLogout }) => {
           }}
         >
           <img
-            src="/photo/amana.jpeg"
+            src="/photo/amana.png"
             alt="Logo"
             style={{ height: "40px", objectFit: "contain" }}
           />
         </Box>
 
-        {/* Right: Avatar + Profile/Settings/Logout */}
         <Box>
           <IconButton onClick={handleAvatarOpen} sx={{ p: 0 }}>
             <Avatar sx={{ bgcolor: "#1a237e", width: 34, height: 34, fontSize: 14 }}>
@@ -138,7 +135,7 @@ const NavBar = ({ user, drawerWidth = 240, onToggleDrawer, onLogout }) => {
             <MenuItem
               onClick={() => {
                 handleAvatarClose();
-                navigate("/orders");
+                navigate("/profil");
               }}
             >
               <ListItemIcon>

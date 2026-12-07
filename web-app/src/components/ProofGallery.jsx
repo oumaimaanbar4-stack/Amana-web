@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 import { supabase } from '../lib/supabaseClient';
 import { getDeadlineInfo } from '../utils/deadline';
-import StatusBadge from './StatusBadge';
+import { PreuveBadge } from './StatusBadge';
 
 export default function ProofGallery({ colis_id, onProofLoaded }) {
   const [preuve, setPreuve] = useState(null);
@@ -39,15 +39,20 @@ export default function ProofGallery({ colis_id, onProofLoaded }) {
         setErrorMsg(proofError.message);
         setPreuve(null);
         setPhotos([]);
+        if (onProofLoaded) {
+          onProofLoaded({ proof: null, photos: [], photoCount: 0 });
+        }
         setLoading(false);
         return;
       }
 
       setPreuve(proofRow || null);
-      if (onProofLoaded) onProofLoaded(proofRow || null);
 
       if (!proofRow) {
         setPhotos([]);
+        if (onProofLoaded) {
+          onProofLoaded({ proof: null, photos: [], photoCount: 0 });
+        }
         setLoading(false);
         return;
       }
@@ -63,8 +68,19 @@ export default function ProofGallery({ colis_id, onProofLoaded }) {
       if (photosError) {
         setErrorMsg(photosError.message);
         setPhotos([]);
+        if (onProofLoaded) {
+          onProofLoaded({ proof: proofRow, photos: [], photoCount: 0 });
+        }
       } else {
-        setPhotos(photoRows || []);
+        const list = photoRows || [];
+        setPhotos(list);
+        if (onProofLoaded) {
+          onProofLoaded({
+            proof: proofRow,
+            photos: list,
+            photoCount: list.length,
+          });
+        }
       }
 
       setLoading(false);
@@ -102,6 +118,8 @@ export default function ProofGallery({ colis_id, onProofLoaded }) {
     preuve.date_livraison
   );
 
+  const hasProof = photos.length > 0;
+
   return (
     <Box>
       <Typography variant="body2" sx={{ mb: 0.5 }}>
@@ -111,7 +129,10 @@ export default function ProofGallery({ colis_id, onProofLoaded }) {
         <Typography variant="body2" component="span">
           <strong>statut_validation:</strong>
         </Typography>
-        <StatusBadge value={preuve.statut_validation} />
+        <PreuveBadge
+          preuve={preuve.statut_validation}
+          hasProof={hasProof}
+        />
       </Box>
       <Typography variant="body2" sx={{ mb: 0.5 }}>
         <strong>date_livraison:</strong>{' '}
